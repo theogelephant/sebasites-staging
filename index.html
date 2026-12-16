@@ -230,11 +230,28 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
 #pricing{position:relative;overflow:hidden}
 #pricing canvas.flow{position:absolute;inset:0;width:100%;height:100%;background:var(--ch);pointer-events:none}
 #pricing .wrap{position:relative;z-index:2}
-/* STAGING PREVIEW v2: flow field on every light section too (inverted palette) */
+/* STAGING PREVIEW v2: flow field added to the then-light sections (v3 below converts them to charcoal) */
 #included,#about,#faq,#contact,footer{position:relative;overflow:hidden}
-#included canvas.flowl,#about canvas.flowl,#faq canvas.flowl,#contact canvas.flowl,footer canvas.flowl{position:absolute;inset:0;width:100%;height:100%;background:#fff;pointer-events:none}
-#contact canvas.flowl{background:var(--lg)}
+#included canvas.flowl,#about canvas.flowl,#faq canvas.flowl,#contact canvas.flowl,footer canvas.flowl{position:absolute;inset:0;width:100%;height:100%;background:var(--ch);pointer-events:none}
 #included .wrap,#about .wrap,#faq .wrap,#contact .wrap,footer .wrap{position:relative;z-index:2}
+/* STAGING PREVIEW v3: the formerly light sections take the pricing treatment.
+   Charcoal is the sections' own CSS background (not just the canvas), text and
+   UI flipped to the dark tones pricing uses. */
+#included,#about,#faq,#contact,footer{background:var(--ch)}
+#contact{color-scheme:dark}
+footer.dark{color:#b9bbbf;border-top-color:#26272b}
+footer b{color:#fff}
+#included .ink .o{-webkit-text-stroke:1px #fff}
+#included .ink .f{color:#fff}
+#included .estimate{border-top-color:#3a3b40}
+#included .row{border-bottom-color:#3a3b40}
+#included .row p{color:#b9bbbf}
+#faq details{border-bottom-color:#3a3b40}
+#faq details p{color:#b9bbbf}
+#contact input,#contact select,#contact textarea{background:#1d1e21;border-color:#3a3b40;color:#fff}
+#contact input:focus,#contact select:focus,#contact textarea:focus{border-color:#c9cacd}
+#contact .consent{color:#9a9ca1}
+#contact .done{border-color:rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -262,7 +279,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
   <p class="small"><span class="en">One-page site $299 + $49/mo. Full website $999 once, or $499 + $79.99/mo for 12 months.</span><span class="es">Página de una sección $299 + $49/mes. Página completa $999 una vez, o $499 + $79.99/mes.</span></p>
 </div><canvas class="hpart" aria-hidden="true"></canvas><div class="cue"><span class="en">Scroll</span><span class="es">Bajar</span><i></i></div></header>
 
-<section class="band" id="included"><canvas class="flowl" data-fade="rgba(255,255,255,.065)" data-strokes="rgba(58,60,66,.16)|rgba(150,153,160,.20)" aria-hidden="true"></canvas><div class="wrap">
+<section class="band dark" id="included"><canvas class="flowl" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas><div class="wrap">
   <div class="ink" aria-label="Built to be noticed."><span class="o"><span class="en">Built to be noticed.</span><span class="es">Hecha para destacar.</span></span><span class="f" aria-hidden="true"><span class="en">Built to be noticed.</span><span class="es">Hecha para destacar.</span></span></div>
   <div class="two">
     <div><h2 style="font-size:clamp(32px,3.6vw,48px)"><span class="en">Everything included</span><span class="es">Todo incluido</span></h2><p class="lead"><span class="en">Built once. Yours when it is paid in full.</span><span class="es">Se hace una vez. Suya cuando esté pagada por completo.</span></p></div>
@@ -314,7 +331,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
   <div class="stk"><div style="background:#2a2b2f;color:#fff"><span class="n">03</span><div><h3><span class="en">Live in 2 to 3 weeks</span><span class="es">Lista en 2 a 3 semanas</span></h3><p><span class="en">Two rounds of changes, then you approve it, pay the rest, and it goes live on your domain.</span><span class="es">Dos rondas de cambios, luego la aprueba, paga el resto y sale en su dominio.</span></p></div></div></div>
 </section>
 
-<section class="band" id="about"><canvas class="flowl" data-fade="rgba(255,255,255,.065)" data-strokes="rgba(58,60,66,.16)|rgba(150,153,160,.20)" aria-hidden="true"></canvas><div class="wrap me">
+<section class="band dark" id="about"><canvas class="flowl" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas><div class="wrap me">
   <div class="pic"><img src="seba-pfp.svg" alt="Seba Sites logo"></div>
   <div>
     <h2><span class="en">Built by hand, by one person</span><span class="es">Hecha a mano, por una sola persona</span></h2>
@@ -322,7 +339,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
   </div>
 </div></section>
 
-<section class="band" id="faq" style="padding-top:0"><canvas class="flowl" data-fade="rgba(255,255,255,.065)" data-strokes="rgba(58,60,66,.16)|rgba(150,153,160,.20)" aria-hidden="true"></canvas><div class="wrap two">
+<section class="band dark" id="faq" style="padding-top:0"><canvas class="flowl" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas><div class="wrap two">
   <h2><span class="en">Questions</span><span class="es">Preguntas</span></h2>
   <div>
                 <details><summary><span class="en">Who owns my site?</span><span class="es">¿De quién es la página?</span></summary><p><span class="en">You do, once it is paid in full. Your domain, logo, photos and content are yours from day one. When you make the final payment, you get full rights to the site itself: design, code, text and the Spanish translation, plus all files and logins on request. On the one-page plan, I host and keep the site while the plan is active.</span><span class="es">Suya, cuando esté pagada por completo. Su dominio, logo, fotos y contenido son suyos desde el primer día. Con el último pago, recibe todos los derechos de la página: diseño, código, textos y traducción, y le entrego los archivos y accesos cuando los pida. En el plan de una sección, yo alojo y mantengo la página mientras el plan esté activo.</span></p></details>
@@ -332,7 +349,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
   </div>
 </div></section>
 
-<section class="band form" id="contact"><canvas class="flowl" data-fade="rgba(236,237,237,.065)" data-strokes="rgba(58,60,66,.16)|rgba(150,153,160,.20)" aria-hidden="true"></canvas><div class="wrap">
+<section class="band form dark" id="contact"><canvas class="flowl" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas><div class="wrap">
   <h2><span class="en">Request your free preview</span><span class="es">Pida su muestra gratis</span></h2>
   <p class="lead"><span class="en">Share a few details and WhatsApp opens with your message ready to send. I reply personally.</span><span class="es">Comparta unos datos y WhatsApp se abre con su mensaje listo. Le respondo personalmente.</span></p>
   <form id="f">
@@ -348,7 +365,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
 </div></section>
 
 
-<footer class="band"><canvas class="flowl" data-fade="rgba(255,255,255,.065)" data-strokes="rgba(58,60,66,.16)|rgba(150,153,160,.20)" aria-hidden="true"></canvas><div class="wrap cols">
+<footer class="band dark"><canvas class="flowl" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas><div class="wrap cols">
   <div><b>Seba Sites</b><span class="en">Bilingual websites for home-service businesses.</span><span class="es">Páginas web bilingües para negocios de servicios.</span><p class="biz"><b>Seba Sites</b> · <a href="/cdn-cgi/l/email-protection#2457414645574d5041574041574d434a644349454d480a474b49"><span class="__cf_email__" data-cfemail="e99a8c8b889a809d8c9a8d8c9a808e87a98e84888085c78a8684">[email&#160;protected]</span></a> · <a href="tel:+13057359574">(305) 735-9574</a></p><a href="tel:+13057359574">(305) 735-9574</a> · <a href="https://wa.me/13057359574">WhatsApp</a> · <a href="sms:+13057359574">Text</a></div>
   <div><b><span class="en">Prices</span><span class="es">Precios</span></b><span class="en">One-page site $299 to start, then $49/mo (12-month minimum, then month to month until you cancel). Full website $999 once, or $499 + $79.99/mo for 12 months ($1,458.88 total, hosting and small edits included). After your 12th payment, the website is fully yours. The $79.99/mo after that is only the Care Plan: hosting, security, backups and small edits. Keep it only if you want it. Cancel anytime. Full website + custom feature $2,499.99 (50% deposit + 50% at approval), or 3 payments of $849.99 ($2,549.97 total). Social media $249.99/mo (one platform) or $399.99/mo (both) and care plan $79.99/mo renew monthly until you cancel. Social media add-on for website clients: Instagram, TikTok and Facebook together, $79.99/mo. Extra work $50/hr, quoted first. Your domain name is paid to the registrar, usually $10 to $20 a year. Prices in USD, no other fees. Results aren't guaranteed.</span><span class="es">Página de una sección $299 para empezar, luego $49/mes (mínimo 12 meses, luego mes a mes hasta que cancele). Página completa $999 una vez, o $499 + $79.99/mes por 12 meses ($1,458.88 en total, con hosting y cambios pequeños). Después de su pago 12, la página es completamente suya. Los $79.99/mes desde ahí son solo el Plan de Mantenimiento: hosting, seguridad, copias y cambios pequeños. Manténgalo solo si lo quiere. Cancele cuando quiera. Página completa + función a la medida $2,499.99 (depósito 50% + 50% al aprobar), o 3 pagos de $849.99 ($2,549.97 en total). Redes sociales $249.99/mes (una) o $399.99/mes (las dos) y mantenimiento $79.99/mes se renuevan cada mes hasta que cancele. Complemento de redes sociales para clientes con página web: Instagram, TikTok y Facebook juntos, $79.99/mes. Trabajo extra $50/hora, cotizado antes. Su dominio se paga al registrador, normalmente $10 a $20 al año. Precios en USD, sin otros cargos. No se garantizan resultados.</span></div>
   <div><b><span class="en">Policies</span><span class="es">Políticas</span></b><a href="terms.html"><span class="en">Terms</span><span class="es">Términos</span></a> · <a href="privacy.html" class="pl-privacy"><span class="en">Privacy</span><span class="es">Privacidad</span></a> · <a href="cookies.html" class="pl-cookies"><span class="en">Cookies</span><span class="es">Cookies</span></a> · <a href="refund.html" class="pl-refund"><span class="en">Refunds</span><span class="es">Reembolsos</span></a> · <a href="privacy.html#delete" class="pl-delete"><span class="en">Delete my data</span><span class="es">Borrar mis datos</span></a><br><span class="en">Policies last updated December 2026</span><span class="es">Políticas actualizadas en diciembre de 2026</span><br><a href="https://buy.stripe.com/7sY5kD8hN4Csft92Dz7g40a"><span class="en">Clients: pay your final balance</span><span class="es">Clientes: pagar el saldo final</span></a><br><a id="gbp" href="#" hidden><span class="en">Find us on Google</span><span class="es">Búsquenos en Google</span></a></div>
@@ -804,8 +821,8 @@ body{position:relative}
 <script>{const c=document.getElementById('ck');let k=null;try{k=localStorage.getItem('ss-notice')}catch(e){}if(!k){c.hidden=false;document.getElementById('cko').addEventListener('click',()=>{c.hidden=true;try{localStorage.setItem('ss-notice','1')}catch(e){}});}}</script>
 <script>
 /* STAGING PREVIEW: one flow-field engine driving every flow canvas on the
-   page. Pricing band (charcoal, light lines) plus every light section
-   (white or light gray, inverted charcoal/gray lines), ported from Brillo
+   page. Every canvas now uses the pricing treatment (charcoal band,
+   light lines) after the v3 conversion, ported from Brillo
    Auto Studio's configurator canvas: swirling fine particle lines, pointer
    swirl, pauses off-screen, nothing drawn under prefers-reduced-motion,
    fewer particles on small screens. Canvases are decorative (aria-hidden,
